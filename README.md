@@ -7,7 +7,7 @@ Instead of upfront test ceremony or brittle mock-heavy unit tests, `ambient-eval
 ## With an agent
 
 ```bash
-npx skills add <owner>/ambient-evals
+npx skills add mini-pylon/ambient-evals
 ```
 
 ## Layout
@@ -35,3 +35,7 @@ tests/
 - [references/io.md](skills/ambient-evals/references/io.md) — Unicode/whitespace filenames, BOM/CRLF, malformed payloads, chunked streams
 - [tests/pressure-tests.md](tests/pressure-tests.md) — clean-room A/B scenarios and calibration rules
 - [tests/grade.py](tests/grade.py) — zero-dep mechanical grader (diffs, deps, runtime, revert-fix red check, ghost-justification check)
+
+## License
+
+[MIT](LICENSE)

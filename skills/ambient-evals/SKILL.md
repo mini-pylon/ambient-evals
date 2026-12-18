@@ -1,6 +1,6 @@
 ---
 name: ambient-evals
-description: Use quietly after fixing a user-reported UX paper-cut, behavioral surprise, boundary bug, or regression (keychords, paste, wrap/overflow, focus, exit codes, stdout/stderr, OS filename/encoding quirks, env leaks, malformed I/O), or when asked to lock in a behavior so it never regresses. Adds one fast, black-box boundary eval to a living suite without ceremony or new dependencies. Do not use for routine feature work, internal refactors, copy/styling tweaks, compiler/type/lint errors, or early exploratory prototypes; stay silent when skipping and never mention tests or evals on non-triggers.
+description: Lock in UX paper-cuts, boundary bugs, and regressions with one fast black-box eval—quietly, zero ceremony, zero new deps. Fires after fixing keychords, paste, wrap/overflow, focus, exit codes, stdout/stderr, OS filename/encoding quirks, env leaks, or malformed I/O, or when asked to lock in a behavior. Do not use for routine features, refactors, copy/styling tweaks, compiler/type/lint errors, or early prototypes; stay silent when skipping and never mention tests or evals on non-triggers.
 ---
 
 # ambient-evals
