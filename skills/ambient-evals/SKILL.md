@@ -1,6 +1,6 @@
 ---
 name: ambient-evals
-description: Lock in UX paper-cuts, boundary bugs, and regressions with one fast black-box eval—quietly, zero ceremony, zero new deps. Fires after fixing keychords, paste, wrap/overflow, focus, exit codes, stdout/stderr, OS filename/encoding quirks, env leaks, or malformed I/O, or when asked to lock in a behavior. Do not use for routine features, refactors, copy/styling tweaks, compiler/type/lint errors, or early prototypes; stay silent when skipping and never mention tests or evals on non-triggers.
+description: Lock in UX paper-cuts, boundary bugs, and regressions with one fast black-box eval—low ceremony, zero new deps. Applies after fixing keychords, paste, wrap/overflow, focus, exit codes, stdout/stderr, OS filename/encoding quirks, env leaks, or malformed I/O, or when asked to lock in a behavior. Always report any added eval in a concise note alongside the fix. Skip for routine features, refactors, copy/styling tweaks, compiler/type/lint errors, or early prototypes without adding test boilerplate.
 ---
 
 # ambient-evals
@@ -12,7 +12,7 @@ mocked internals, or repo bloat.
 
 ## Trigger bar
 
-**Fire quietly** when fixing:
+**Add a 1-case eval** when fixing:
 - A UX paper-cut or behavioral surprise the user actually hit (keychords,
   bracketed paste, layout wrap/overflow, focus order, empty/narrow states,
   exit codes, stdout/stderr pollution).
@@ -22,7 +22,7 @@ mocked internals, or repo bloat.
 - An explicit request to lock in a behavior ("make sure this never breaks
   again", "add an eval for this").
 
-**Stay quiet** (do not add an eval, offer one, or mention skipping tests) when:
+**Skip** (do not add an eval or suggest test boilerplate) when:
 - Building routine features or scaffolding greenfield code—including
   fixing bugs you just introduced mid-flight before the feature settles.
 - Doing internal refactors, renames, or reorganizations with no broken
@@ -36,19 +36,20 @@ mocked internals, or repo bloat.
 - The user asked for a quick fix without tests, or an existing boundary
   test already covers the exact seam (extend that test instead).
 
-When in doubt, **stay quiet**. An ambient habit only survives if every
-eval feels earned.
+When in doubt, **skip**. An ambient habit only survives if every eval
+feels earned.
 
 ## Guardrails
 
-- **Zero ceremony:** Never ask permission on a bug fix, never announce
-  "using ambient-evals", never explain why you skipped adding tests, and
-  never open a meta-discussion. Ship the check alongside the fix and note
-  it in at most one brief line.
+- **Low ceremony, always visible:** Ship the check alongside the fix
+  without extra preamble or a separate confirmation round, and always
+  report the added eval file and locked-in behavior in one concise line.
+  When skipping a non-trigger, simply omit evals without boilerplate
+  caveats.
 - **Zero new dependencies:** Reuse the repo's existing test runner or
   built-in runtime runner (`node --test`, `bun test`, `pytest`, `go test`,
   `cargo test`, `swift test`). If a repo has no test setup and no built-in
-  runner, stay quiet unless the user explicitly asked to lock it in.
+  runner, skip unless the user explicitly asked to lock it in.
 - **One living suite:** Keep ambient evals consolidated in one obvious
   location matching repo conventions (e.g., `tests/ambient.eval.test.*`,
   `evals/`, or an existing boundary suite). Append new scars and reuse any
@@ -99,8 +100,8 @@ Read only the file matching the seam you are testing:
 
 ## Never
 
-- Ask permission before adding a 1-case eval, or mention/nag about
-  skipped tests when staying quiet.
+- Add an eval without reporting the added file and behavior in your
+  reply, or pad non-trigger replies with boilerplate about skipped tests.
 - Mock away the seam where the user actually felt the failure.
 - Install a test framework, browser binary, or PTY library just to add an
   ambient eval.

@@ -1,0 +1,53 @@
+name: Skill Security Audits
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - 'package.json'
+      - '.github/workflows/skill-security-audit.yml'
+  pull_request:
+    paths:
+      - 'skills/**'
+      - 'package.json'
+      - '.github/workflows/skill-security-audit.yml'
+  workflow_dispatch:
+
+jobs:
+  snyk-agent-scan:
+    name: Snyk Agent Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        if: ${{ env.SNYK_TOKEN != '' }}
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      - name: Run Snyk Agent Scan on skill
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        run: |
+          if [ -z "$SNYK_TOKEN" ]; then
+            echo "::notice::SNYK_TOKEN secret not configured; skipping Snyk Agent Scan."
+            exit 0
+          fi
+          uvx snyk-agent-scan@latest scan --skills skills/ambient-evals --ci
+
+  socket-audit:
+    name: Socket Supply Chain
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Socket CLI
+        env:
+          SOCKET_CLI_API_TOKEN: ${{ secrets.SOCKET_CLI_API_TOKEN }}
+        run: |
+          if [ -z "$SOCKET_CLI_API_TOKEN" ]; then
+            echo "::notice::SOCKET_CLI_API_TOKEN secret not configured; skipping Socket CLI scan."
+            exit 0
+          fi
+          npx --yes @socketsecurity/cli ci
