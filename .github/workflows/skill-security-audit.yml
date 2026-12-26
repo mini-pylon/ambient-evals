@@ -15,17 +15,21 @@ on:
   workflow_dispatch:
 
 jobs:
+  cisco-skill-scanner:
+    name: Cisco AI Skill Scanner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Scan skill with Cisco AI Skill Scanner
+        run: uvx --from cisco-ai-skill-scanner skill-scanner scan skills/ambient-evals --fail-on-findings
+
   snyk-agent-scan:
     name: Snyk Agent Scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: astral-sh/setup-uv@v5
-        if: ${{ env.SNYK_TOKEN != '' }}
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-
       - name: Run Snyk Agent Scan on skill
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
@@ -41,11 +45,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Run Socket CLI
+      - name: Run Socket CLI (when package.json present)
         env:
           SOCKET_CLI_API_TOKEN: ${{ secrets.SOCKET_CLI_API_TOKEN }}
         run: |
+          if [ ! -f package.json ]; then
+            echo "No package.json (zero dependencies); Socket manifest scan not needed."
+            exit 0
+          fi
           if [ -z "$SOCKET_CLI_API_TOKEN" ]; then
             echo "::notice::SOCKET_CLI_API_TOKEN secret not configured; skipping Socket CLI scan."
             exit 0
